@@ -1,5 +1,7 @@
 ---
 chinese: 位运算 (wèi yùnsuàn)
+aliases:
+  - 位运算
 prerequisites:
   - "[[Logic Gates]]"
   - "[[Number Bases]]"
@@ -186,7 +188,7 @@ XOR is one of the most useful operators in computing: it toggles bits, compares 
 
 **§4.3 Bit manipulation, AS Paper 1:** Shifts come in **three** families — **logical, arithmetic and cyclic**, left and right — so all three are fair game, not just the logical pair. The second objective is masking, and it is framed as *using bit manipulation to monitor or control a device*: **test and set a bit**. The four recipes above are that answer — `AND` to test, `OR` to set, `AND` with the inverted mask to clear, `XOR` to toggle — and a device-control question is asking for exactly these with a mask you design.
 
-The same operations return in the **§4.2 instruction set**, acting on the accumulator: `AND`, `OR` and `XOR`, each taking either an immediate operand (`#n`, `Bn`, `&n`) or an `<address>`, plus `LSL #n` and `LSR #n` for the shifts — see **Assembly Language** *(not yet released)*. Note that the Cambridge set provides the **logical** shifts only; arithmetic and cyclic shifts are examined as understanding, not as instructions you are given.
+The same operations return in the **§4.2 instruction set**, acting on the accumulator: `AND`, `OR` and `XOR`, each taking either an immediate operand (`#n`, `Bn`, `&n`) or an `<address>`, plus `LSL #n` and `LSR #n` for the shifts — see [[Assembly Language]]. Note that the Cambridge set provides the **logical** shifts only; arithmetic and cyclic shifts are examined as understanding, not as instructions you are given.
 
 Logical operators **AND / OR / NOT** also appear as gates in §3.2 ([[Logic Gates]]) and as operators in programming (§11).
 

@@ -1,5 +1,7 @@
 ---
 chinese: 双核星际 (shuānghé xīngjì)
+aliases:
+  - 双核星际
 prerequisites:
   - "[[Object-Oriented Programming]]"
   - "[[Parallel and External Sorting]]"
@@ -29,11 +31,9 @@ This is a story with no human villain — the protagonist is **the simulation it
 
 ## 中文锚点
 
-**双核星际**（shuānghé xīngjì）：《星际争霸》系列的核心模拟（simulation）几乎只跑在**一个线程**上，所以无论你的 CPU 有多少核，它实际上只用得上约两个核（一个算游戏逻辑、一个画面），玩家戏称 *"Dual-Core Craft"*。后期 200/200 大决战时，成千上万单位的运算压垮那唯一的核，帧数暴跌，而其余核心闲着。
+哪怕你花大价钱配了一台十六核顶配电脑，打《星际争霸 II》后期四百个单位同屏大混战时，画面照样会卡成幻灯片——打开任务管理器一看，一颗核心累到满载冒烟，旁边十几个核心却闲得发慌，玩家哭笑不得地管它叫「双核星际」（*Dual-Core Craft*）。暴雪的工程师当然不是不会写多线程，真正捆住他们手脚的是**网络同步**：几千个单位的坐标每帧都走网络同步，带宽根本吃不消，RTS 游戏只能传玩家每秒点下的寥寥几条鼠标指令，让全球每台电脑各自跑一遍一模一样的游戏逻辑（**锁步确定性模拟**）。只要两台电脑在某一帧的计算结果差了一丁点——比如谁先打死谁——整局游戏就会彻底不同步，最后断开连接；而多线程下哪个线程先抢到执行权本来就带随机性，为了守住「逐比特完全一致」这条铁律，最省事的办法就是让整个游戏逻辑都挤在**单线程**这根独木桥上——这简直就是 **Amdahl 定律**在游戏界的活教材。
 
-**为什么只用一个核？** 答案在**网络同步**。RTS 不传输"世界状态"（上千单位的坐标血量太大），只传输每个玩家的**操作指令**（commands）；每台机器跑**完全相同**的模拟，各自重建出一致的世界——这叫**锁步确定性模拟**（deterministic lockstep）。代价是：每台机器必须**逐比特一致**，否则"掉线不同步"（desync）。而保证确定性最便宜的办法，就是**单线程**——多线程的调度顺序本身是不确定的。
-
-这正是 **并行排序** *(not yet released)* 里 **Amdahl 定律**的故事：模拟是那段无法并行的"串行部分"，再多核也救不了它。后来游戏行业用**任务系统**与**ECS**（实体-组件-系统）架构，把能独立的部分拆开并行——*恰好是这座知识库自己的组织方式*。
+---
 
 ## Act I — "Dual-Core Craft"
 
@@ -41,7 +41,7 @@ The original *StarCraft* shipped in 1998, when a fast CPU had exactly one core, 
 
 You feel it at the worst possible moment. A late-game 4v4 with both sides maxed at 200 supply is well over a thousand units, each pathfinding, targeting, and firing every tick. The single simulation core saturates, and the whole game stutters — not because the *graphics* are too heavy, but because the *logic* cannot keep pace. The fourteen idle cores cannot help, and that is the mystery: why, in 2010, would Blizzard ship a flagship game that throws away most of your processor?
 
-![[dual-core-craft-one-core-comic.png|697]]
+![[dual-core-craft-one-core-comic.webp|697]]
 
 The answer is not laziness. It is a contract the genre signed decades earlier, and could not break.
 
@@ -63,7 +63,7 @@ For decades that contract cost nothing, because single cores kept getting faster
 
 In **March 2005**, the C++ architect **Herb Sutter** ended it with an essay titled *"The Free Lunch Is Over."* The physics had run out of room: clock speeds had slammed into a wall near 3–4 GHz, where pushing faster meant melting the chip. The industry pivoted hard — not to *faster* cores, but to *more* of them. From that moment, a single-threaded program was **frozen in time**: it would never run meaningfully faster again, no matter how many cores the future delivered.
 
-![[dual-core-craft-free-lunch-comic.png|697]]
+![[dual-core-craft-free-lunch-comic.webp|697]]
 
 This is exactly **Amdahl's law** from **Parallel and External Sorting** *(not yet released)*. If a fraction of your work is stuck running serially, the speedup from extra cores has a hard ceiling of $1/(\text{serial fraction})$ — and a fraction that *cannot* be parallelized gets *nothing* from more cores. StarCraft's simulation is that serial fraction made flesh: **Amdahl's law wearing a Zerg costume.** The lockstep bargain that once let a 28.8k modem carry an army had become, by 2010, the chain bolting the whole game to a single core while fifteen others looked on.
 
@@ -74,7 +74,7 @@ The rest of the industry could not afford to stand still, because the consoles f
 1. **Split the render thread off the game thread.** The first and easiest win — one core advances the world, another draws it. Ironically, this *is* the "dual-core" picture: two cores, one thinking, one drawing.
 2. **Job systems.** Stop thinking in *threads* and start thinking in *jobs*: chop a single frame into hundreds of small, independent tasks — animate this skeleton, cull that room, simulate these particles — and throw them at a pool of worker cores. Naughty Dog's *"Parallelizing the Naughty Dog Engine Using Fibers"* (GDC 2015) is the famous account; DICE's Frostbite and Unreal's task graph are the same idea.
 3. **Data-oriented design.** The deeper rewrite, preached by **Mike Acton** (CppCon 2014): stop arranging data the way the *programmer* thinks — one fat Object per entity, scattered across memory — and arrange it the way the *hardware* wants — the same field for every entity, packed into one tight array the CPU can stream through.
-4. **ECS — Entity-Component-System**, the architecture that ties it together. Entities become bare IDs; **components** are plain data living in contiguous arrays; **systems** are loops that sweep over those arrays. This wins twice at once. The packed arrays are cache-friendly (it feeds the memory hierarchy the way **the CPU pipeline** *(not yet released)* is starving to be fed), *and* — crucially — the data dependencies become **explicit**. A scheduler can see that a movement system (which writes positions) and a damage system (which writes health) touch different components, and so it can safely run them **on different cores at the same time**.
+4. **ECS — Entity-Component-System**, the architecture that ties it together. Entities become bare IDs; **components** are plain data living in contiguous arrays; **systems** are loops that sweep over those arrays. This wins twice at once. The packed arrays are cache-friendly (it feeds the memory hierarchy the way [[Pipelining and Simultaneous Multithreading|the CPU pipeline]] is starving to be fed), *and* — crucially — the data dependencies become **explicit**. A scheduler can see that a movement system (which writes positions) and a damage system (which writes health) touch different components, and so it can safely run them **on different cores at the same time**.
 
 Blizzard's own **Overwatch** team put ECS on the AAA map with Timothy Ford's 2017 GDC talk on the game's architecture, and Unity productized the whole pattern as **DOTS**. The discipline that StarCraft's contract forbade had finally been engineered back into the genre.
 
@@ -97,7 +97,7 @@ Two more honest edges. **"Dual-Core Craft" is a meme that flatters itself with p
 ## Where this surfaces in the vault
 
 - **The pedagogical home:** **Parallel and External Sorting** *(not yet released)* — *parallelism changes time, not work, and only when the work is independent.* This Story is that card's thesis dressed in a Zerg costume: the RTS simulation is the canonical **dependent** workload, and Amdahl's law is the verdict.
-- **The next card it foreshadows:** **Pipelining and Simultaneous Multithreading** *(not yet released)* — *why* a single fast core can do so much (and why ECS's packed arrays feed it so well) is the pipeline-and-SMT story.
+- **The next card it foreshadows:** [[Pipelining and Simultaneous Multithreading]] — *why* a single fast core can do so much (and why ECS's packed arrays feed it so well) is the pipeline-and-SMT story.
 - **The compression insight:** [[Information Theory]] — lockstep ships commands, not state, because the commands are the compressed representation of the world.
 - **The eponymy footnote:** [[Stories/Stigler's Law of Eponymy]] — "Overwatch's ECS" as a textbook case of a pattern named for its popularizer, not its inventor.
 - **A sibling technology-history Story:** [[Stories/The Boolean-to-Silicon Bridge]] — the other "an idea becomes the infrastructure we live inside" arc.

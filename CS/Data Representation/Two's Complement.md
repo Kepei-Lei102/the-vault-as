@@ -1,5 +1,7 @@
 ---
 chinese: 补码 (bǔmǎ)
+aliases:
+  - 补码
 prerequisites:
   - "[[Number Bases]]"
 leads_to:
@@ -118,7 +120,7 @@ Because $-x$ is built to wrap to zero, **$a - b$ is computed as $a + (\text{two'
 
 **Worked: $5 + (-5)$.** *Trigger: equal magnitudes with opposite signs. Tool: the additive inverse, computed modulo 256.* `0000 0101 + 1111 1011 = 1 0000 0000` → drop carry → `0000 0000` $= 0$. ✓
 
-One adder, both operations. This is why two's complement won: a CPU needs **no subtractor** — to compute $a-b$ it inverts $b$, feeds a 1 into the adder's carry-in (that's the "+1"), and adds. The **full-adder** *(not yet released)* you'd build from gates is the whole arithmetic unit for signed *and* unsigned numbers at once.
+One adder, both operations. This is why two's complement won: a CPU needs **no subtractor** — to compute $a-b$ it inverts $b$, feeds a 1 into the adder's carry-in (that's the "+1"), and adds. The [[Half-Adder and Full-Adder|full-adder]] you'd build from gates is the whole arithmetic unit for signed *and* unsigned numbers at once.
 
 ## The one wart: an asymmetric range
 
@@ -183,7 +185,7 @@ The **full guide**, A1.2.1–2, requires integer binary/hexadecimal representati
 ## Connections
 
 - **Prerequisite:** [[Number Bases]] — unsigned binary and place value; two's complement is "place value with a negative leading column."
-- **The circuit:** **Half-Adder and Full-Adder** *(not yet released)* — the full-adder built from gates is the one unit that does signed and unsigned add/subtract, *because* of two's complement.
+- **The circuit:** [[Half-Adder and Full-Adder]] — the full-adder built from gates is the one unit that does signed and unsigned add/subtract, *because* of two's complement.
 - **Next:** [[Overflow and Underflow]] — what happens at the cliff: detecting true overflow, underflow, logical/arithmetic shifts, and the famous overflow bugs (and deliberate wraparound).
 - **Maths underneath:** modular arithmetic — a fixed-width register is the ring $\mathbb{Z}/2^n\mathbb{Z}$; the clock is the right mental model.
 - **Story:** [[You Never Expect the Change of Needs]] — this card's overflow cliff with a date on it: the 32-bit signed second-counter that runs out at 03:14:07 UTC on 19 January 2038, and the museum of ceilings it belongs to.

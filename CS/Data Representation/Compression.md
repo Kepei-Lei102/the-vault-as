@@ -1,5 +1,7 @@
 ---
 chinese: 数据压缩 (shùjù yāsuō)
+aliases:
+  - 数据压缩
 prerequisites:
   - "[[Text Encoding]]"
   - "[[Image Encoding]]"
@@ -19,7 +21,7 @@ tags:
   - level/IB
   - syllabus/0478-1-3
   - syllabus/9618-1-3
-  - syllabus/IB-CS-A2-3
+  - syllabus/IB-CS-A1-1
   - type/deep
   - type/definition
   - type/technique
@@ -130,7 +132,7 @@ Real-world formats are cleverer versions of the same trade. **JPEG** keeps the p
 
 ![[compression-jpeg-quality-ladder.png|820]]
 
-**Why over-compressed images turn green-and-purple — the 包浆 effect.** JPEG does not treat brightness and colour equally: the eye resolves brightness sharply but colour coarsely, so the format stores **colour at a fraction of the resolution** and quantises it hardest (*chroma subsampling* — one more perceptual deal, unpacked in full in [[Chroma and Luma]]). Each re-save compounds the colour damage first, so a meme that has been screenshotted and reposted through enough generations grows green-and-purple fringes and a muddy sheen. Chinese social media has the perfect word for it: the image **包浆了** — it has "developed a patina," like a prayer bead polished by thirty years of handling. The joke is precise engineering: the patina *is* chroma quantisation error, compounding one lossy generation at a time — misconception 3 in slow motion.
+**Why over-compressed images turn green-and-purple — the 包浆 effect.** JPEG does not treat brightness and colour equally: the eye resolves brightness sharply but colour coarsely, so the format stores **colour at a fraction of the resolution** and quantises it hardest (*chroma subsampling* — one more perceptual deal, unpacked in full in Chroma and Luma). Each re-save compounds the colour damage first, so a meme that has been screenshotted and reposted through enough generations grows green-and-purple fringes and a muddy sheen. Chinese social media has the perfect word for it: the image **包浆了** — it has "developed a patina," like a prayer bead polished by thirty years of handling. The joke is precise engineering: the patina *is* chroma quantisation error, compounding one lossy generation at a time — misconception 3 in slow motion.
 
 > [!info] What about RAW files?
 > A camera's RAW file is *not an image yet* — it is the sensor's **measurement**, saved before development: one brightness reading per photosite behind the colour-filter mosaic, at 12–14 bits, before demosaicing, white balance or gamma have happened (the pixels of [[Image Encoding]] don't exist yet). But the compression choices recur unchanged: RAW files ship losslessly compressed (or in the "visually lossless" lossy variants some cameras offer), because RAW's entire purpose is **headroom for later processing** — the master-lossless rule applied one step earlier in the pipeline. Exporting a JPEG is the moment you sign the lossy deal; RAW exists so you sign it *last*, and only once.
@@ -155,7 +157,7 @@ The A-Level's favourite question shape gives you a file and a situation and asks
 Two supporting rules the mark schemes reward:
 
 1. **Master lossless, distribute lossy.** Editing a lossy file re-compresses the loss on every save — photocopying a photocopy. Studios record in lossless and export lossy at the end ([[Stories/One Take, Many Tracks]]'s modern sessions work exactly this way).
-2. **Compress before encrypting, never after.** Compression hunts patterns; good encryption *erases* patterns by design, so an encrypted file will not compress (**Encryption** *(not yet released)* carries the other half of that story).
+2. **Compress before encrypting, never after.** Compression hunts patterns; good encryption *erases* patterns by design, so an encrypted file will not compress ([[Encryption]] carries the other half of that story).
 
 ---
 
@@ -213,7 +215,7 @@ Different *kind*, not different strength: lossless rewrites the same information
 
 ### Cambridge 0478 IGCSE (§1.3)
 
-- Two learning objectives: **(2)** *understand the purpose of and need for data compression* — the mark-scheme triple is **less storage space · less bandwidth required · shorter transmission time**; give the impact, not just "smaller". **(4)** *understand how files are compressed using lossy and lossless methods* — with the syllabus's own examples: lossless = **run-length encoding**; lossy = **reducing resolution or colour depth** (images), **reducing sample rate or sample resolution** (sound). Use those exact verb phrases — they are the guidance column's wording.
+- Two learning objectives: **(3)** *understand the purpose of and need for data compression* — the mark-scheme triple is **less storage space · less bandwidth required · shorter transmission time**; give the impact, not just "smaller". **(4)** *understand how files are compressed using lossy and lossless methods* — with the syllabus's own examples: lossless = **run-length encoding**; lossy = **reducing resolution or colour depth** (images), **reducing sample rate or sample resolution** (sound). Use those exact verb phrases — they are the guidance column's wording.
 - RLE questions come as data: a pixel row or character string to encode (give count-value pairs), or pairs to decode, often followed by "calculate the file-size saving". Show the arithmetic in bits or bytes explicitly.
 - Definition marks: lossless = "no data is permanently removed / the original can be perfectly reconstructed"; lossy = "data is **permanently** removed / the original **cannot** be reconstructed". The word *permanently* is frequently the mark.
 
@@ -240,7 +242,7 @@ Different *kind*, not different strength: lossless rewrites the same information
 - **Parent:** [[Information Theory]] — entropy as the lossless floor, the source-coding theorem, Huffman's optimality: the *why-no-further* beneath everything on this page.
 - **The material it compresses:** [[Text Encoding]] (skewed letter frequencies; why text must survive bit-perfect), [[Image Encoding]] (runs in flat-colour bitmaps; vectors as recipes-already-compressed; resolution and colour depth as the lossy dials), [[Sound Encoding]] (sample rate and resolution as the other lossy dials; masking as MP3's budget).
 - **Arithmetic sibling:** [[Storage Units (Vocab)]] — every saving calculation runs through its MB discipline.
-- **Child:** **Encryption** *(not yet released)* — the order-of-operations partner: compress first (patterns exist), encrypt second (patterns erased).
+- **Child:** [[Encryption]] — the order-of-operations partner: compress first (patterns exist), encrypt second (patterns erased).
 - **Story neighbours:** [[Stories/One Take, Many Tracks]] — master-lossless-distribute-lossy is how every modern session works.
 - **Bay closer:** with this card the data-representation arc is complete — bases → binary arithmetic → text → numbers → images → sound → *and how all of them go on a diet*.
 
@@ -282,7 +284,7 @@ A compressor shrinks a file exactly as well as it can *predict* it: if you can g
 
 Decompression multiplies. `42.zip`, a famous 42-kilobyte file, unpacks through nested layers into ~4.5 **petabytes** — engineered so that a naive virus scanner that inflates everything it inspects drowns itself.
 
-![[compression-zip-bomb-comic.png|697]]
+![[compression-zip-bomb-comic.webp|697]]
 
 The defence is to **never grant decompression an unlimited budget**, enforced in layers: cap the **output size** (stop at some quota regardless of what the archive claims to contain); cap the **compression ratio** (a file promising thousand-fold expansion is treated as hostile and never unpacked); cap the **nesting depth** (an archive inside an archive inside an archive trips an alarm long before 42.zip's sixteen layers); and inspect **lazily** — an archive's headers *declare* the claimed sizes, so a scanner can read the declaration and refuse without inflating a single byte. The arms race then continued: in 2019 David Fifield built a *non-recursive* bomb — 46 MB expanding to 4.5 PB in a **single layer**, by overlapping thousands of file entries onto the same compressed data — precisely to defeat scanners that only guarded against nesting. The lesson outlives zip files: **never spend resources an untrusted input asked you to spend.**
 

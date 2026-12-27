@@ -1,7 +1,8 @@
 ---
 chinese: 图像编码 (túxiàng biānmǎ)
+aliases:
+  - 图像编码
 prerequisites:
-  - "[[Layers]]"
   - "[[Number Bases]]"
   - "[[Text Encoding]]"
   - "[[Storage Units (Vocab)]]"
@@ -72,7 +73,7 @@ Hence **RGB**: one byte each for red, green, blue — $3$ bytes $= 24$ bits per 
 
 > [!info] And the "8-bit style"? — the 8 that isn't a depth at all
 > ![[image-encoding-8bit-style-cat.png|180]]
-> The retro pixel-art look is named "8-bit" after the **CPUs of the 1980s consoles** — chips whose registers and data bus were one byte wide (**CPU Architecture and the Fetch-Execute Cycle** *(not yet released)*) — not after any image measurement. The irony is lovely: the NES, the era's icon, drew its sprites at **2 bits per pixel** (four values: three colours plus transparent, per palette) from a master palette of about $54$ colours. The chunky charm is the shadow of the *whole machine's* constraints — $8\times8$ tiles, a few tiny palettes, $256\times240$ pixels — and today it is an aesthetic worn by games running on 64-bit processors, usually breaking every rule the real hardware enforced. When "8-bit" *is* a literal image term, it means $256$ greyscale levels or a $256$-colour palette — the sense above, not the style.
+> The retro pixel-art look is named "8-bit" after the **CPUs of the 1980s consoles** — chips whose registers and data bus were one byte wide ([[CPU Architecture and the Fetch-Execute Cycle]]) — not after any image measurement. The irony is lovely: the NES, the era's icon, drew its sprites at **2 bits per pixel** (four values: three colours plus transparent, per palette) from a master palette of about $54$ colours. The chunky charm is the shadow of the *whole machine's* constraints — $8\times8$ tiles, a few tiny palettes, $256\times240$ pixels — and today it is an aesthetic worn by games running on 64-bit processors, usually breaking every rule the real hardware enforced. When "8-bit" *is* a literal image term, it means $256$ greyscale levels or a $256$-colour palette — the sense above, not the style.
 
 Turn either dial down and the file shrinks — and the image degrades in its own characteristic way. Too few pixels: blockiness. Too few colours: smooth gradients collapse into visible stripes — **banding** (posterisation):
 
@@ -211,7 +212,7 @@ The Fall 2025 CED does not prescribe bitmap/vector representation or image colou
 - **Prerequisite:** [[Storage Units (Vocab)]] — the file-size formula and the unit ladder this topic's calculations run on.
 - **Sibling:** [[Sound Encoding]] — the same sampling story in time instead of space: sampling rate ↔ resolution, bit depth ↔ colour depth, aliasing ↔ moiré. Two cards, one idea.
 - **Sequel:** [[Compression]] — a bitmap is gloriously redundant (a blue sky is millions of near-identical pixels), which is exactly what run-length encoding and friends exploit; vectors are already compressed, in a sense — the recipe *is* the compact form.
-- **Physics:** [[Optics]] — everything here stands on the eye and on light: the three-cone retina is *why* RGB works, the water droplet magnifies because it is a lens, and a camera's sensor is photons counted per cell before it is numbers per pixel.
+- **Physics:** [[Reflection and Refraction|Optics]] — everything here stands on the eye and on light: the three-cone retina is *why* RGB works, the water droplet magnifies because it is a lens, and a camera's sensor is photons counted per cell before it is numbers per pixel.
 - **Mathematics:** [[Matrix Transformations]] — "zoom a vector graphic" means multiplying every coordinate in the drawing list by a scale matrix; rotation and reflection of the recipe are the same one idea. The reason vectors re-render perfectly is that transformations act on *coordinates*, not samples.
 - **Cross-domain:** the vault's own figures — every schematic in these notes is a vector drawing list you can open and read; the plots are rendered from [[Number Bases|numbers]] the same way a camera's samples are.
 

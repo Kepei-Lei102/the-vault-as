@@ -1,5 +1,7 @@
 ---
 chinese: 热力学第一定律 (rèlìxué dì-yī dìnglǜ)
+aliases:
+  - 热力学第一定律
 prerequisites:
   - "[[Internal Energy]]"
   - "[[Kinetic Theory and the Ideal Gas]]"
@@ -116,7 +118,7 @@ Two of these are the pedagogical jewels:
 > [!warning] Adiabatic ≠ isothermal
 > A tempting error: "no heat added, so the temperature stays the same." Exactly wrong. *Isothermal* holds $T$ fixed **by** letting heat flow in or out. *Adiabatic* forbids heat flow, so the temperature is *free to move* — and it does, because the work has nowhere to go but into $U$. The two are opposites, and on the $p$–$V$ diagram the adiabat is always the **steeper** curve.
 
-![[first-law-four-processes-comic.png]]
+![[first-law-four-processes-comic.webp]]
 *The same four processes as everyday scenes — watch the thermometer in each. **Isochoric:** a bolted, rigid can on a fire; nothing moves, so every joule of heat becomes temperature. **Isobaric:** a free piston with a weight on top; heat both warms the gas and lifts the load. **Isothermal:** a cylinder in a warm bath; the bath trades heat in for work out and the temperature never budges. **Adiabatic:** an insulated pump squeezed fast; no heat crosses the wall, yet the compression alone drives the temperature up. The bottom banner is the whole misconception in one line — **"no heat added" is not the same as "same temperature."***
 
 ## Cycles: where the work comes from
@@ -163,7 +165,7 @@ One mole of ideal gas expands slowly at constant $T = 300\,\text{K}$ from $V_1$ 
 ## Beyond syllabus
 
 - **Heat and work are not equal citizens.** The first law treats $Q$ and $W$ symmetrically — both just change $U$. But they are not interchangeable in practice: **work can be converted entirely into heat** (friction, Joule's paddle) while **heat can never be converted entirely into work.** Work is *ordered* energy transfer, heat is *disordered*. That asymmetry is invisible to the first law and is the entire content of the second — the reason [[Stories/Boltzmann's Tombstone|entropy]] and [[Information Theory|information]] turn out to be the same idea.
-- **[[Enthalpy]].** Chemists, who mostly work at constant atmospheric pressure, bundle the expansion-work term into a new state function $H = U + pV$, so that $\Delta H = Q_p$ — the heat of a constant-pressure reaction. It is the first law wearing a lab coat, and it is where thermodynamics crosses the hall into chemistry.
+- **Enthalpy.** Chemists, who mostly work at constant atmospheric pressure, bundle the expansion-work term into a new state function $H = U + pV$, so that $\Delta H = Q_p$ — the heat of a constant-pressure reaction. It is the first law wearing a lab coat, and it is where thermodynamics crosses the hall into chemistry.
 - **The adiabatic curve.** For a reversible adiabatic change, $pV^{\gamma} = \text{const}$ with $\gamma = C_p/C_V$ — steeper than the isotherm $pV = \text{const}$ by exactly the factor $\gamma$, which is *why* the purple curve outruns the red one on the diagram.
 - **The universe's ledger.** Applied to an isolated system with no boundary to cross, $\Delta U = 0$: the total energy of an isolated system is constant. Whether that statement holds for the expanding universe as a whole is subtle (energy conservation and general relativity make uneasy neighbours) — a genuine research-level caveat, not a school one.
 

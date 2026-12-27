@@ -1,5 +1,7 @@
 ---
 chinese: 整数 (zhěngshù)
+aliases:
+  - 整数
 prerequisites:
   - "[[Natural Numbers]]"
   - "[[Number Sets (Vocab)]]"

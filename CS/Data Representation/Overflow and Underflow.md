@@ -1,5 +1,7 @@
 ---
 chinese: 溢出与下溢 (yìchū yǔ xiàyì)
+aliases:
+  - 溢出与下溢
 prerequisites:
   - "[[Two's Complement]]"
 leads_to:
@@ -68,7 +70,7 @@ Equivalently, and easier to eyeball: **two operands of the *same* sign that prod
 ![[overflow-detection-byte.svg|697]]
 *Detecting signed overflow on `127 + 1`. Add column by column with carries. At the sign-bit column the carry coming **in** is 1 but the carry going **out** is 0 — they disagree, so the addition overflowed. The visible result `1000 0000` reads as −128, while the true answer (+128) needed a ninth bit the byte doesn't have. Compare `64 + 1`: carries into and out of the sign bit are both 0 — they agree, no overflow.*
 
-**Worked.** *Trigger: two positive inputs produce a negative-looking byte. Tool: check the mathematical sum against the signed 8-bit range, −128 to +127.* $64 + 64$: `0100 0000 + 0100 0000 = 1000 0000`. Two positives, result negative (−128) → overflow (true answer +128 won't fit). $64 + 1 = $ `0100 0001` = 65, signs fine, carries agree → no overflow.
+**Worked.** *Trigger: two positive inputs produce a negative-looking byte. Tool: check the mathematical sum against the signed 8-bit range, −128 to +127.* $64 + 64$: `0100 0000 + 0100 0000 = 1000 0000`. Two positives, result negative (−128) → overflow (true answer +128 won't fit). $64 + 1 =$ `0100 0001` = 65, signs fine, carries agree → no overflow.
 
 ## Underflow
 
@@ -158,7 +160,7 @@ The full guide's **A1.2.1–2** covers binary/hexadecimal integers, conversions 
 ## Connections
 
 - **Prerequisite:** [[Two's Complement]] — the wraparound this card depends on; overflow is that wrap when you *didn't* want it. The lonely −128 reappears here as negation overflow.
-- **Foundation:** [[Number Bases]] — fixed-width binary and the byte; **Half-Adder and Full-Adder** *(not yet released)* — the full-adder's carry-out is literally the overflow signal.
+- **Foundation:** [[Number Bases]] — fixed-width binary and the byte; [[Half-Adder and Full-Adder]] — the full-adder's carry-out is literally the overflow signal.
 - **Next:** **Floating-Point Representation** *(not yet released)* — how fractions and huge ranges are stored, where overflow → ±∞ and underflow → 0 take their precise meaning; then text/sound/image encoding and compression close the bay.
 - **Maths underneath:** modular arithmetic ($\mathbb{Z}/2^n\mathbb{Z}$) — wrap is the ring's reduction; saturating arithmetic is the non-modular alternative.
 

@@ -5,24 +5,24 @@ written for international curricula: Cambridge IGCSE and A-Level, IB, and AP.
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC_BY--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 
-> **Edition** `student-2026-11-19` · built 2026-11-19 from commit `3ea237a`  
-> 416 cards · 598 diagrams · 111 explainers · 149 illustrations
+> **Edition** `student-2026-12-27` · built 2026-12-27 from commit `bc7f439` + uncommitted changes  
+> 457 cards · 699 diagrams · 141 explainers · 165 illustrations
 
 ---
 
 ## What's inside
 
-**416 Markdown cards** across five collections, plus the figures that go with them —
-**598 SVG diagrams** (many animated), **111 MP4 explainers**, and
-**149 illustrations and comics**.
+**457 Markdown cards** across five collections, plus the figures that go with them —
+**699 SVG diagrams** (many animated), **141 MP4 explainers**, and
+**165 illustrations and comics**.
 
 | Folder | Cards | What it is |
 |---|---|---|
-| `Mathematics/` | 231 | Number, Algebra, Geometry, Trigonometry, Calculus, Statistics, Probability, Functions, Combinatorics, Linear Algebra, Coordinate Geometry, Measurement, Foundations, Problem Solving — plus formula-sheet references. |
-| `Physics/` | 89 | Mechanics, Foundations (measurement), Thermal, Fields, Electricity, Oscillations, Waves, Modern, Astronomy, Medical. |
-| `CS/` | 11 | Foundations, Logic Circuits, Algorithms, Data Representation, Hardware Systems, Systems Software, Data Structures. |
-| `Stories/` | 62 | Fun-first historical narratives — the human drama of mathematics and science as its own subject. |
-| `Meta/` | 23 | Methodology cards: how to *think* across domains. |
+| `Mathematics/` | 232 | Number, Algebra, Geometry, Trigonometry, Calculus, Statistics, Probability, Functions, Combinatorics, Linear Algebra, Coordinate Geometry, Measurement, Foundations, Problem Solving — plus formula-sheet references. |
+| `Physics/` | 92 | Foundations (measurement), Mechanics, Circular Motion & Gravitation, Oscillations, Fluids, Waves, Thermal, Electricity, Electronics, Fields, Quantum-Nuclear, Modern, Astronomy, Medical. |
+| `CS/` | 45 | Foundations, Logic Circuits, Algorithms, Data Representation, Hardware Systems, Systems Software, Data Structures, Databases, Security, Artificial Intelligence, Data Transmission, Java Companions, Software Engineering. |
+| `Stories/` | 64 | Fun-first historical narratives — the human drama of mathematics and science as its own subject. |
+| `Meta/` | 24 | Methodology cards: how to *think* across domains. |
 
 Every concept appears in **both English and Chinese**, with key terminology anchored in each
 card's **中文锚点** section.
@@ -33,6 +33,12 @@ explains *why* a rule works, with proof and intuition, not just what to write do
 
 ---
 
+## 离线试玩 · Play offline
+
+拿到老师分发的 `Explorables 离线互动馆.zip` 后，完整解压，把 `Explorables 离线互动馆` 文件夹放在本地学生版的根目录，与 `Physics` 并排。在 Obsidian 的「设置 → 文件与链接」开启「检测所有文件扩展名」，即可从知识卡的「离线试玩」进入。也可直接双击互动馆里的 `从这里开始.html`。
+
+Unzip the companion pack beside the `Physics` folder in your local vault. Enable **Settings → Files and links → Detect all file extensions** in Obsidian, then follow **Play offline** on a card. You can also open the catalogue in your browser by double-clicking `从这里开始.html`.
+
 ## Get it
 
 ```bash
@@ -42,8 +48,8 @@ git clone --depth 1 https://github.com/Kepei-Lei102/the-vault-as.git
 `--depth 1` skips the history, so you download the material once rather than every version
 of it. Later, `git pull` inside the folder brings you up to date.
 
-No git? Download `The_Vault_AS_2026.zip` from the [latest AS cohort release](https://github.com/Kepei-Lei102/the-vault-as/releases/latest)
-and unzip it. Same contents; you just re-download to update.
+No git? Download the latest `The_Vault_AS_2026.zip` from the repository's **Releases**
+page and unzip it. Same contents; you just re-download to update.
 
 **One folder, two ways in.** The same directory is an Obsidian vault *and* an AI tutor's
 workspace. You don't have to choose — most people end up using both.
@@ -54,9 +60,10 @@ workspace. You don't have to choose — most people end up using both.
 
 1. Install [Obsidian](https://obsidian.md) — free, on macOS / Windows / Linux / iPad / Android.
 2. **Open another vault → Open folder as vault**, and select this folder.
-3. Open a **Directory** file — `Mathematics/Directory.md`, `Physics/Directory.md`,
-   `CS/Directory.md`, `Stories/Directory.md`, or `Meta/Directory.md`. Each indexes every card
-   in its subject with a one-line hook. Click any `[[link]]` to follow it.
+3. Open **`Study Tracks.md`** (`[[Study Tracks]]`) for guided IGCSE → A-Level / IB / AP
+   self-study ladders, or jump straight into a **Directory** file — `Mathematics/Directory.md`,
+   `Physics/Directory.md`, `CS/Directory.md`, `Stories/Directory.md`, or `Meta/Directory.md`.
+   Each indexes every card in its subject with a one-line hook. Click any `[[link]]` to follow it.
 
 ### Studying with an AI tutor
 
@@ -148,7 +155,7 @@ Each card follows a consistent structure:
 
 1. **Frontmatter** (YAML) — Chinese title, prerequisites, leads-to, tags
 2. **Definition** — formal statement plus plain-English explanation
-3. **中文锚点** — Chinese-language anchor: key terms and summary
+3. **中文锚点** — Chinese-language intuition anchor grounded in everyday experience
 4. **Key Vocabulary** — bilingual table
 5. **Derivation / Proof / Worked Examples**
 6. **Common Mistakes** — the traps the exams test routinely
